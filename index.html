@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fdfcf9" />
+    <meta name="description" content="One planet. One top human. Outbid the current human and take the top spot." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23d87559'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Arial' font-size='19' font-weight='700' fill='white'%3ETH%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>tophuman.lol</title>
+  </head>
+  <body>
+    <header class="nav-shell">
+      <a class="wordmark" href="#top" aria-label="Top Human home"><span class="mark"><i></i><i></i><i></i></span>tophuman.lol</a>
+      <nav aria-label="Main"><a href="#leaderboard">Leaderboard</a><a href="#about">About</a><a href="#rules">Rules</a><button id="themeToggle" aria-label="Switch to dark mode">◔</button></nav>
+    </header>
+
+    <main class="page-shell" id="top">
+      <section class="hero">
+        <h1>tophuman.lol</h1>
+        <div class="traffic-pill"><i></i><strong><span id="onlineCount">2,692</span> humans online</strong><span>·</span><span>8,217,463,019 humans on Earth</span></div>
+        <p class="tiny-link">No algorithm, no talent show, no committee. Just one wonderfully arbitrary top human.</p>
+        <p class="intro">Eight billion people, one top spot. Outbid the current human to claim it. <strong>Will you take #1 before the internet does?</strong></p>
+
+        <div class="claim-title">
+          <span>Claim #1 for</span>
+          <button class="stepper" id="minusBid" aria-label="Decrease bid by one dollar">−</button>
+          <label class="amount-field"><span>$</span><input id="heroBid" aria-label="Amount in dollars" inputmode="numeric" type="number" /></label>
+          <button class="stepper" id="plusBid" aria-label="Increase bid by one dollar">+</button>
+        </div>
+        <p class="claim-explainer">Your amount decides your rank. Pay less than #1 and you’ll still join the hall at whatever place your bid can take.</p>
+        <form class="quick-claim" id="quickClaim">
+          <label><span class="person-icon">☺</span><input id="quickName" required maxlength="28" placeholder="Your name or @handle" aria-label="Your name or handle" /></label>
+          <button type="submit">Outbid</button>
+        </form>
+        <p class="return-note">Already in the hall? Enter the same name and up your bid to get back to the top.</p>
+      </section>
+
+      <section class="signal-grid" aria-label="Live human signals">
+        <article>
+          <h2><i class="green-dot"></i>Latest activity</h2>
+          <ul id="activityList">
+            <li><span><b class="tiny-avatar purple">M</b><strong>Maya Kapoor</strong> took #1</span><time>4 hours ago</time></li>
+            <li><span><b class="tiny-avatar blue">L</b><strong>Leo Winters</strong> took #1</span><time>8 hours ago</time></li>
+          </ul>
+        </article>
+        <article>
+          <h2>🔥 Trending humans</h2>
+          <ul>
+            <li><span><b class="tiny-avatar sunset">S</b><strong>Sofia Alvarez</strong></span><time>324 views/h</time></li>
+            <li><span><b class="tiny-avatar purple">M</b><strong>Maya Kapoor</strong></span><time>241 views/h</time></li>
+            <li><span><b class="tiny-avatar green">J</b><strong>Jun Nakamura</strong></span><time>89 views/h</time></li>
+            <li><span><b class="tiny-avatar coral">A</b><strong>Amina Rahal</strong></span><time>63 views/h</time></li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="leaderboard" id="leaderboard">
+        <article class="rank-card top-card">
+          <button class="rank-content" data-open-modal>
+            <span class="rank-badge">#1</span>
+            <span class="avatar large purple" id="topAvatar">MK</span>
+            <span class="person-copy"><strong id="topName">Maya Kapoor</strong><em id="topProof">Calls her parents back, returns shopping carts, and makes an excellent dal.</em><small><time id="reignTime">4 hours ago</time><b>● 4,821 views</b></small></span>
+            <span class="price" id="topAmount">$47</span>
+          </button>
+          <button class="rank-claim" data-open-modal>claim this rank for <strong id="nextBid">$48</strong></button>
+        </article>
+
+        <div id="hallList">
+          <article class="rank-card"><button class="rank-content" data-open-modal><span class="rank-badge">#2</span><span class="avatar sunset">LW</span><span class="person-copy"><strong>Leo Winters</strong><em>Can fold a fitted sheet on the first try.</em><small><time>8 hours ago</time><b>● 2,106 views</b></small></span><span class="price">$46</span></button><button class="rank-claim" data-open-modal>claim this rank for <strong>$47</strong></button></article>
+          <article class="rank-card"><button class="rank-content" data-open-modal><span class="rank-badge">#3</span><span class="avatar blue">SA</span><span class="person-copy"><strong>Sofia Alvarez</strong><em>Remembers everyone’s birthday without Facebook.</em><small><time>1 day ago</time><b>● 6,493 views</b></small></span><span class="price">$31</span></button><button class="rank-claim" data-open-modal>claim this rank for <strong>$32</strong></button></article>
+          <article class="rank-card"><button class="rank-content" data-open-modal><span class="rank-badge">#4</span><span class="avatar green">JN</span><span class="person-copy"><strong>Jun Nakamura</strong><em>Makes the perfect soft-boiled egg.</em><small><time>2 days ago</time><b>● 4,027 views</b></small></span><span class="price">$22</span></button><button class="rank-claim" data-open-modal>claim this rank for <strong>$23</strong></button></article>
+          <article class="rank-card"><button class="rank-content" data-open-modal><span class="rank-badge">#5</span><span class="avatar coral">AR</span><span class="person-copy"><strong>Amina Rahal</strong><em>Once rescued a pigeon from a fountain.</em><small><time>3 days ago</time><b>● 1,883 views</b></small></span><span class="price">$13</span></button><button class="rank-claim" data-open-modal>claim this rank for <strong>$14</strong></button></article>
+        </div>
+      </section>
+
+      <section class="about" id="about">
+        <span>What is this?</span>
+        <h2>A very serious ranking of the world’s least rankable thing: people.</h2>
+        <p>There’s no secret score. Your bid is your rank. Your tiny human story is what makes the leaderboard worth reading.</p>
+      </section>
+
+      <section class="rules" id="rules">
+        <h2>Three extremely official rules</h2>
+        <ol><li><b>1</b><span><strong>Be an actual human.</strong> No companies, bots, or clever dogs.</span></li><li><b>2</b><span><strong>Keep it kind.</strong> Names and stories are public and moderated.</span></li><li><b>3</b><span><strong>The throne moves instantly.</strong> Every valid bid reshuffles the board.</span></li></ol>
+      </section>
+    </main>
+
+    <footer><a class="wordmark" href="#top"><span class="mark"><i></i><i></i><i></i></span>tophuman.lol</a><p>Made by humans, for humans.</p><div><a href="#about">About</a><a href="#rules">Rules</a><span>© 2026</span></div></footer>
+
+    <dialog id="claimModal">
+      <form id="claimForm" method="dialog">
+        <button class="modal-close" value="cancel" aria-label="Close">×</button>
+        <span class="modal-kicker">Almost top human</span>
+        <h2>Tell Earth who you are.</h2>
+        <p>Your profile goes live immediately in this demo.</p>
+        <label><span>Name or @handle</span><input id="nameInput" required maxlength="28" placeholder="Maya Kapoor" /></label>
+        <label><span>Where on Earth?</span><input id="locationInput" required maxlength="36" placeholder="Mumbai, India" /></label>
+        <label><span>What makes you human?</span><textarea id="proofInput" required maxlength="110" placeholder="I call my parents back and make an excellent dal."></textarea><small><b id="charCount">0</b>/110</small></label>
+        <div class="modal-bid"><span>Your bid</span><label><span>$</span><input id="bidInput" type="number" inputmode="numeric" required /></label></div>
+        <button class="confirm-button" value="default">Become the top human <strong id="confirmAmount">$48</strong></button>
+        <small class="legal">Demo checkout · No payment will be taken</small>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status"><span>✓</span><div><strong>You’re #1.</strong><small>Enjoy it while it lasts.</small></div></div>
+    <script src="app.js"></script>
+  </body>
+</html>
