@@ -27,60 +27,47 @@
 
         <div class="claim-title">
           <span>Claim #1 for</span>
-          <button class="stepper" id="minusBid" aria-label="Decrease bid by one dollar">−</button>
-          <label class="amount-field"><span>$</span><input id="heroBid" aria-label="Amount in dollars" inputmode="numeric" type="number" /></label>
-          <button class="stepper" id="plusBid" aria-label="Increase bid by one dollar">+</button>
+          <div class="bid-stepper">
+            <button class="stepper" id="minusBid" aria-label="Decrease bid by one">−</button>
+            <label class="amount-field"><span id="heroCurrency">₹</span><input id="heroBid" aria-label="Bid amount" inputmode="numeric" type="number" /></label>
+            <button class="stepper" id="plusBid" aria-label="Increase bid by one">+</button>
+          </div>
         </div>
         <p class="claim-explainer">Your amount decides your rank. Pay less than #1 and you’ll still join the hall at whatever place your bid can take.</p>
         <form class="quick-claim" id="quickClaim">
-          <label><span class="person-icon">☺</span><input id="quickName" required maxlength="28" placeholder="Your name or @handle" aria-label="Your name or handle" /></label>
+          <label><span class="person-icon">↗</span><input id="quickIdentity" required maxlength="240" placeholder="Website, X, Instagram, LinkedIn, @handle, or name" aria-label="Your website, social profile, handle, or name" /></label>
           <button type="submit">Outbid</button>
         </form>
-        <p class="return-note">Already in the hall? Enter the same name and up your bid to get back to the top.</p>
+        <p class="return-note">Personal websites are imported automatically. Social profiles become direct links on your leaderboard entry.</p>
       </section>
 
       <section class="signal-grid" aria-label="Live human signals">
         <article>
           <h2><i class="green-dot"></i>Latest activity</h2>
-          <ul id="activityList">
-            <li><span><b class="tiny-avatar purple">M</b><strong>Maya Kapoor</strong> took #1</span><time>4 hours ago</time></li>
-            <li><span><b class="tiny-avatar blue">L</b><strong>Leo Winters</strong> took #1</span><time>8 hours ago</time></li>
-          </ul>
+          <ul id="activityList"><li class="signal-empty">No paid humans yet.</li></ul>
         </article>
         <article>
-          <h2>🔥 Trending humans</h2>
-          <ul>
-            <li><span><b class="tiny-avatar sunset">S</b><strong>Sofia Alvarez</strong></span><time>324 views/h</time></li>
-            <li><span><b class="tiny-avatar purple">M</b><strong>Maya Kapoor</strong></span><time>241 views/h</time></li>
-            <li><span><b class="tiny-avatar green">J</b><strong>Jun Nakamura</strong></span><time>89 views/h</time></li>
-            <li><span><b class="tiny-avatar coral">A</b><strong>Amina Rahal</strong></span><time>63 views/h</time></li>
-          </ul>
+          <h2>◎ Live board</h2>
+          <ul><li><span>Paid humans</span><time id="paidCount">0</time></li><li><span>Profiles with links</span><time id="linkedCount">0</time></li><li><span>Current top bid</span><time id="currentTopBid">—</time></li></ul>
         </article>
       </section>
 
       <section class="leaderboard" id="leaderboard">
-        <article class="rank-card top-card">
-          <button class="rank-content" data-open-modal>
-            <span class="rank-badge">#1</span>
-            <span class="avatar large purple" id="topAvatar">MK</span>
-            <span class="person-copy"><strong id="topName">Maya Kapoor</strong><em id="topProof">Calls her parents back, returns shopping carts, and makes an excellent dal.</em><small><time id="reignTime">4 hours ago</time><b>● 4,821 views</b></small></span>
-            <span class="price" id="topAmount">$47</span>
-          </button>
-          <button class="rank-claim" data-open-modal>claim this rank for <strong id="nextBid">$48</strong></button>
-        </article>
-
-        <div id="hallList">
-          <article class="rank-card"><button class="rank-content" data-open-modal><span class="rank-badge">#2</span><span class="avatar sunset">LW</span><span class="person-copy"><strong>Leo Winters</strong><em>Can fold a fitted sheet on the first try.</em><small><time>8 hours ago</time><b>● 2,106 views</b></small></span><span class="price">$46</span></button><button class="rank-claim" data-open-modal>claim this rank for <strong>$47</strong></button></article>
-          <article class="rank-card"><button class="rank-content" data-open-modal><span class="rank-badge">#3</span><span class="avatar blue">SA</span><span class="person-copy"><strong>Sofia Alvarez</strong><em>Remembers everyone’s birthday without Facebook.</em><small><time>1 day ago</time><b>● 6,493 views</b></small></span><span class="price">$31</span></button><button class="rank-claim" data-open-modal>claim this rank for <strong>$32</strong></button></article>
-          <article class="rank-card"><button class="rank-content" data-open-modal><span class="rank-badge">#4</span><span class="avatar green">JN</span><span class="person-copy"><strong>Jun Nakamura</strong><em>Makes the perfect soft-boiled egg.</em><small><time>2 days ago</time><b>● 4,027 views</b></small></span><span class="price">$22</span></button><button class="rank-claim" data-open-modal>claim this rank for <strong>$23</strong></button></article>
-          <article class="rank-card"><button class="rank-content" data-open-modal><span class="rank-badge">#5</span><span class="avatar coral">AR</span><span class="person-copy"><strong>Amina Rahal</strong><em>Once rescued a pigeon from a fountain.</em><small><time>3 days ago</time><b>● 1,883 views</b></small></span><span class="price">$13</span></button><button class="rank-claim" data-open-modal>claim this rank for <strong>$14</strong></button></article>
-        </div>
+        <div id="leaderboardList"><div class="empty-board"><span>☺</span><strong>No humans yet.</strong><p>The first verified payment becomes the first Top Human.</p><button data-open-modal>Become the first human</button></div></div>
       </section>
 
       <section class="about" id="about">
         <span>What is this?</span>
         <h2>A very serious ranking of the world’s least rankable thing: people.</h2>
         <p>There’s no secret score. Your bid is your rank. Your tiny human story is what makes the leaderboard worth reading.</p>
+        <div class="creator-card">
+          <span class="creator-avatar" aria-hidden="true">ST</span>
+          <span class="creator-copy"><small>Created by</small><strong>Super Tibs</strong><em>A human making curious things for the internet.</em></span>
+          <span class="creator-links">
+            <a href="https://supertibs.com" target="_blank" rel="noopener noreferrer">supertibs.com ↗</a>
+            <a href="https://x.com/super_tibs" target="_blank" rel="noopener noreferrer">@super_tibs on X ↗</a>
+          </span>
+        </div>
       </section>
 
       <section class="rules" id="rules">
@@ -96,16 +83,23 @@
         <button class="modal-close" value="cancel" aria-label="Close">×</button>
         <span class="modal-kicker">Almost top human</span>
         <h2>Tell Earth who you are.</h2>
-        <p>Your profile goes live immediately in this demo.</p>
-        <label><span>Name or @handle</span><input id="nameInput" required maxlength="28" placeholder="Maya Kapoor" /></label>
-        <label><span>Where on Earth?</span><input id="locationInput" required maxlength="36" placeholder="Mumbai, India" /></label>
-        <label><span>What makes you human?</span><textarea id="proofInput" required maxlength="110" placeholder="I call my parents back and make an excellent dal."></textarea><small><b id="charCount">0</b>/110</small></label>
-        <div class="modal-bid"><span>Your bid</span><label><span>$</span><input id="bidInput" type="number" inputmode="numeric" required /></label></div>
-        <button class="confirm-button" value="default">Become the top human <strong id="confirmAmount">$48</strong></button>
-        <small class="legal">Demo checkout · No payment will be taken</small>
+        <p>Add yourself with any public identity. Personal websites can prefill the profile.</p>
+        <label><span>Website or social identity</span><div class="website-field"><b>↗</b><input id="identityInput" required maxlength="240" placeholder="yourname.com, x.com/you, @handle…" /><i id="metadataSpinner"></i></div></label>
+        <div class="metadata-preview" id="metadataPreview" hidden>
+          <span class="preview-image" id="previewImage">TH</span>
+          <span><strong id="previewTitle">Website found</strong><small id="previewDescription"></small><em id="previewUrl"></em></span>
+        </div>
+        <p class="metadata-status" id="metadataStatus" aria-live="polite"></p>
+        <label><span>Display name</span><input id="nameInput" required maxlength="60" placeholder="Maya Kapoor" /></label>
+        <label><span>Where on Earth? <em>optional</em></span><input id="locationInput" maxlength="60" placeholder="Mumbai, India" /></label>
+        <label><span>What makes you human? <em>optional</em></span><textarea id="proofInput" maxlength="160" placeholder="I call my parents back and make an excellent dal."></textarea><small><b id="charCount">0</b>/160</small></label>
+        <div class="modal-bid"><span>Your bid</span><label><span id="modalCurrency">₹</span><input id="bidInput" type="number" inputmode="numeric" min="1" step="1" required /></label></div>
+        <button class="confirm-button" value="default"><span>Continue to secure payment</span><strong id="confirmAmount">₹1</strong></button>
+        <small class="legal"><b>◈</b> UPI and card details are handled securely by Razorpay</small>
       </form>
     </dialog>
     <div class="toast" id="toast" role="status"><span>✓</span><div><strong>You’re #1.</strong><small>Enjoy it while it lasts.</small></div></div>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
     <script src="app.js"></script>
   </body>
 </html>
